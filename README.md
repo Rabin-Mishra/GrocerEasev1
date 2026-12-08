@@ -1,146 +1,61 @@
+# GrocerEase v1 (legacy, 2023 team project)
 
-# Grocery eCommerce Website
+> **⚠️ Legacy code with known security flaws. Do not deploy.**
+> This is the original GrocerEase website, built in 2023 as a student team project while we were learning web development. It contains vulnerabilities that were later audited and fixed in a full rewrite:
+> **➡️ GrocerEase v2 (Laravel 13, security-hardened): https://github.com/Rabin-Mishra/grocerease-v2**
 
-This repository contains the source code for a **Grocery-based eCommerce Website**, which allows users to browse and purchase grocery items online. The front-end is built using HTML, CSS, and JavaScript, while the back-end is powered by PHP and connects to a MySQL database for storing product, user, and order information.
+## What this is
 
-## Features
+A grocery e-commerce website written in procedural PHP with a MySQL database. Users can browse products by category and brand, search, add items to a cart and register or log in. Admins can add, edit and delete products from an admin area.
 
-- **User Registration and Login**: Users can create an account, log in, and manage their profiles.
-- **Product Listings**: Users can view a variety of grocery items, including detailed descriptions, prices, and stock availability.
-- **Shopping Cart**: Customers can add products to their cart, modify quantities, and view the total price.
-- **Checkout Process**: Users can place orders, choose shipping methods, and make payments (integration with a payment gateway could be added).
-- **Order History**: Registered users can view their past orders and their statuses.
-- **Admin Panel**: Admins can manage products, view orders, and update the website content.
+- **Front end:** HTML, CSS, JavaScript, Bootstrap
+- **Back end:** PHP (procedural, `mysqli`)
+- **Database:** MySQL (schema and sample data in `grocerease (2).sql`)
+- **Period:** May 2023 – January 2025
 
-## Technologies Used
+## Known security issues (fixed in v2)
 
-- **Front-end**: HTML, CSS, JavaScript
-- **Back-end**: PHP
-- **Database**: MySQL
-- **Other Tools**: Bootstrap (for responsive design), jQuery (for JavaScript functionalities)
+This code is kept for reference and to show where the v2 security work started. It is **not** safe to run on the internet.
 
+| Issue | Where | Fixed in v2 by |
+|---|---|---|
+| **SQL injection**: user input placed directly into SQL strings | product, search, cart and admin pages | Eloquent ORM and parameterised queries |
+| **Broken access control**: admin pages reachable without an authorisation check | `admin_area/` | Authentication + role middleware; credentials never exposed |
+| **IP-based shopping cart**: carts tied to the client IP address, so users behind one router share a cart | `cart.php`, `functions/` | Session- and user-scoped carts |
+| **Hard-coded database credentials** (`root`, empty password) | `includes/connect.php` | Configuration from environment variables |
+| **No payment verification** | n/a | Fail-closed eSewa and Khalti verification: HMAC signature, gateway status lookup, amount and order-ownership checks |
 
+v2 also adds row-locked checkout and an automated security test suite; see the v2 README.
 
-## Installation
-
-To run this website locally, follow these steps:
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Rabin-Mishra/ProjectBackend
-   ```
-
-2. **Set up the database**:
-   - Import the provided SQL file (`database.sql`) into your MySQL server.
-   - You can use phpMyAdmin or any MySQL client to do this.
-
-3. **Configure the database connection**:
-   - Open `config.php` in the `backend/` directory.
-   - Set the database credentials (hostname, username, password, and database name).
-
-4. **Set up the server**:
-   - Make sure you have PHP installed on your local machine or server.
-   - You can use a local server environment like [XAMPP](https://www.apachefriends.org/index.html) or [MAMP](https://www.mamp.info/en/) to run PHP.
-
-5. **Access the website**:
-   - Open your browser and navigate to `localhost/grocery-ecommerce/` (or wherever you've placed the code).
-   - You should now be able to access the grocery eCommerce site.
-
-## Directory Structure
-
-The directory structure for the project is as follows:
+## Repository structure
 
 ```
-grocery-ecommerce/
-│
-├── backend/
-│   ├── config.php        # Database connection configuration
-│   ├── product.php       # PHP script to fetch products
-│   ├── order.php         # PHP script to handle orders
-│   └── ...
-│
-├── frontend/
-│   ├── index.html        # Homepage of the site
-│   ├── product-list.html # Page displaying all products
-│   ├── cart.html         # Shopping cart page
-│   ├── checkout.html     # Checkout page
-│   ├── login.html        # Login page
-│   └── ...
-│
-├── assets/
-│   ├── css/
-│   │   └── styles.css    # CSS styles for the site
-│   ├── js/
-│   │   └── scripts.js    # JavaScript functions for the site
-│   └── images/           # Product images and other media
-│
-├── database.sql          # MySQL database schema and initial data
-├── README.md             # Project documentation (this file)
-└── .gitignore            # Git ignore file for unnecessary files
+GrocerEase-Website/
+├── index.php, display_all.php, product_details.php, search_product.php, cart.php
+├── admin_area/      # admin login, registration and product management
+├── users_area/      # user registration, login and profile pages
+├── functions/       # shared PHP functions (products, cart)
+├── includes/        # database connection (connect.php)
+├── image/, Icons/   # images and icons
+└── style.css
+grocerease (2).sql   # MySQL schema and sample data
 ```
 
-## Usage
+## Running it locally (for study only)
 
-1. **User Registration & Login**: Users can register and log in by navigating to the login page. Once logged in, they can add items to their cart and proceed to checkout.
-   
-2. **Product Browsing**: Users can browse the product catalog by category. Products are displayed with their names, images, prices, and stock levels.
+1. Install a local PHP + MySQL stack such as XAMPP.
+2. Import `grocerease (2).sql` into MySQL (e.g. with phpMyAdmin) as a database named `grocerease`.
+3. Copy `GrocerEase-Website/` into your web root and open `http://localhost/GrocerEase-Website/`.
 
-3. **Shopping Cart & Checkout**: Users can view their shopping cart, update quantities, and proceed with the checkout process. Order details are saved in the database.
+Run it only on your own machine, never on a public server.
 
-4. **Admin Panel**: Admins can manage products (add, edit, delete) and view customer orders from the admin panel (this could be an area you want to implement if it’s not done yet).
+## Team
 
-## Customization
+Built in 2023 by a student team at Cosmos College of Management and Technology (Pokhara University):
+**Rabin Mishra** ([@Rabin-Mishra](https://github.com/Rabin-Mishra)), **Aayush Karki** ([@karkiayush](https://github.com/karkiayush)), [@nib792](https://github.com/nib792), [@paggu7](https://github.com/paggu7) and [@praagya](https://github.com/praagya).
 
-If you want to customize or expand the functionality of the website, here are a few suggestions:
+The v2 rewrite and its security work were done independently by Rabin Mishra in 2026.
 
-- **Payment Gateway Integration**: You could integrate a payment gateway (e.g., Stripe, PayPal) to handle payments.
-- **Product Filters**: Add filters for sorting products by price, category, and rating.
-- **Responsive Design**: The website uses Bootstrap, but you can further refine the layout for mobile users.
+## Contact
 
-## Contributing
-
-Feel free to fork this repository, create a branch for your feature or fix, and submit a pull request. Contributions are welcome!
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-name`).
-3. Make your changes and commit them (`git commit -m "Description of the changes"`).
-4. Push to your branch (`git push origin feature-name`).
-5. Open a pull request.
-
-
-
-
-
-### Acknowledgements
-
-- Thanks to [Bootstrap](https://getbootstrap.com/) for providing an easy-to-use framework for responsive design.
-- Thanks to [PHP](https://www.php.net/) and [MySQL](https://www.mysql.com/) for powering the back-end.
-- Thanks to [Font Awesome](https://fontawesome.com/) for providing icon libraries used in the project.
-
----
-
-## Contact Information
-
-If you have any questions or feedback about this project, please reach out to:
-
-- **Email**: mishrarabin92@gmail.com
-- **GitHub**: [Rabin-Mishra](https://github.com/Rabin-Mishra)
-
----
-
-Happy coding!
-```
-
-### Key Sections Explained:
-
-- **Project Overview**: Provides a brief introduction to the project and its functionality.
-- **Technologies Used**: Lists the technologies used in both the front-end and back-end of the website.
-- **Installation**: Instructions for setting up the project on a local machine.
-- **Directory Structure**: Explains the organization of the project files and folders.
-- **Usage**: Describes how the user can interact with the website (e.g., registration, product browsing, checkout).
-- **Customization**: Suggestions for expanding or improving the website.
-- **Contributing**: A guide for anyone wanting to contribute to the project.
-- **License**: The type of open-source license (MIT License in this case).
-- **Acknowledgements**: Credits for the tools and frameworks used.
-
-Once you provide additional details, such as any specific features or functionalities of the website or the live demo URL, I can tailor this template further!
+Rabin Mishra · rabin@rabinmishra.com.np · [rabinmishra.com.np](https://rabinmishra.com.np)
