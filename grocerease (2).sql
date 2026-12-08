@@ -38,8 +38,7 @@ CREATE TABLE `admin_table` (
 -- Dumping data for table `admin_table`
 --
 
-INSERT INTO `admin_table` (`admin_id`, `admin_name`, `admin_email`, `admin_password`) VALUES
-(6, 'Rabin', 'mishrarabin92@gmail.com', '$2y$10$wVzsXqHa.dFIg/Z4QxWVHOTYCqg3x4F.jN2upNnSfbZlEgKfTGsRy');
+-- (no admin accounts shipped: create one via admin_area/admin_registration.php)
 
 -- --------------------------------------------------------
 
@@ -165,8 +164,7 @@ CREATE TABLE `user_table` (
 -- Dumping data for table `user_table`
 --
 
-INSERT INTO `user_table` (`user_id`, `username`, `user_email`, `user_password`, `user_image`, `user_ip`, `user_address`, `user_mobile`) VALUES
-(5, 'Rabin Mishra', 'mishrarabin92@gmail.com', '$2y$10$j/zWAu5Jjr/axk1r/xUk.eUmRdxzyEWQH0fgmHxgI/Esh4cXiVuHq', 'pic-3.png', '::1', 'Phidim -1-Panchthar', '9824059780');
+-- (no user accounts shipped: register via the website)
 
 --
 -- Indexes for dumped tables
@@ -216,7 +214,7 @@ ALTER TABLE `user_table`
 -- AUTO_INCREMENT for table `admin_table`
 --
 ALTER TABLE `admin_table`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `brands`
@@ -240,7 +238,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `user_table`
 --
 ALTER TABLE `user_table`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
